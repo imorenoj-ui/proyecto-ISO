@@ -18,7 +18,7 @@ pipeline {
         stage('Test') {
             steps {
                 sh '''
-                docker run -d -p 8081:8081 --name test-api mi-api
+                docker run -d -p 8081:8080 --name test-api mi-api
                 sleep 5
                 curl -f http://localhost:8081 || exit 1
                 docker rm -f test-api
